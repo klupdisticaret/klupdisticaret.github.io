@@ -82,7 +82,6 @@ const CLASS_FILTERS = [
   { key: "sicak", label: "🔥 Sıcak", klass: "Sıcak Lead" },
   { key: "takip", label: "👀 Takip", klass: "Takip Edilecek Lead" },
   { key: "dusuk", label: "❄️ Düşük", klass: "Düşük Öncelikli Lead" },
-  { key: "vantilator", label: "🌀 Vantilatör" },
   { key: "yok",   label: "Sınıfsız", klass: "" },   // sayısı 0 ise gizlenir
 ];
 const CLASS_ORDER = {
@@ -107,6 +106,7 @@ const GROUP_FILTERS = [
   { key: "cin",      label: "🏮 Çin'den Ürün Getirme" },  // ayrı hizmet (dondurulmuş gıda değil)
   { key: "ambalaj",  label: "📦 Ambalaj Sarf Malzemeleri" },  // ayrı hizmet; 3 bilgi sorusu + bütçeye göre sınıflandırma VAR
   { key: "nalburiye", label: "🔧 Çin'den Nalburiye ve İnşaat Hırdavatı" },  // ayrı hizmet; bütçe + 2 bilgi sorusu, bütçeye göre sınıflandırma VAR
+  { key: "vantilator", label: "🌀 Vantilatör" },
   { key: "yok",      label: "Belirtilmemiş" },   // sayısı 0 ise gizlenir
 ];
 // Tabloda ve grup sütununda gösterilecek kısa etiketler
