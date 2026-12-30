@@ -82,6 +82,7 @@ const CLASS_FILTERS = [
   { key: "sicak", label: "🔥 Sıcak", klass: "Sıcak Lead" },
   { key: "takip", label: "👀 Takip", klass: "Takip Edilecek Lead" },
   { key: "dusuk", label: "❄️ Düşük", klass: "Düşük Öncelikli Lead" },
+  { key: "vantilator", label: "🌀 Vantilatör" },
   { key: "yok",   label: "Sınıfsız", klass: "" },   // sayısı 0 ise gizlenir
 ];
 const CLASS_ORDER = {
@@ -111,6 +112,7 @@ const GROUP_FILTERS = [
 // Tabloda ve grup sütununda gösterilecek kısa etiketler
 // (Not: 🫘 ❔ 🇨🇳 Windows 10 emoji fontunda yok, kutu olarak çıkıyor — kullanmıyoruz.)
 const GROUP_SHORT = { hepsi:"📦 Ambalaj 1", cin:"🏮 Çin", ambalaj:"📦 Ambalaj", nalburiye:"🔧 Nalburiye" };
+GROUP_SHORT.vantilator = "🌀 Vantilatör";
 
 /* İş Nalburiye/Çin/Ambalaj yönüne çevrildi. Dondurulmuş gıda gruplarına
    (meyve/sebze/deniz/bakliyat) ait eski leadler panelde HİÇ gösterilmez:
@@ -169,6 +171,7 @@ function cinMetniMi(metin) {
 function leadGroupOf(l) {
   const g = String(l.group || "").toLocaleLowerCase("tr");
   if (GROUP_KEYS.includes(g)) return g;
+  if (((l.group || "") + " " + (l.products || []).join(" ")).toLocaleLowerCase("tr").includes("vantilat")) return "vantilator";
 
   const urunler = l.products || [];
   // Damgası eksik kalmış Çin leadleri kendiliğinden yerine otursun: ürün cevabında

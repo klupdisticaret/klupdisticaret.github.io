@@ -224,6 +224,7 @@ function impButceEsle(ham) {
 function impGrupEsle(ham) {
   if (!ham) return "";
   const s = String(ham).toLocaleLowerCase("tr");
+  if (s.includes("vantilat")) return "vantilator";
   // Çin kampanyası ayrı bir hizmet; dondurulmuş gıda gruplarından ÖNCE bakılır.
   // (cinMetniMi admin.js'te; bu dosya panelde onunla birlikte yüklenir.)
   if (typeof cinMetniMi === "function" && cinMetniMi(s)) return "cin";

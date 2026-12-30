@@ -147,6 +147,7 @@ function classifyNalburiye(state) { return classifyByBudget(state); }
    Çin bu matrisin dışındadır (bkz. classifyCin). Ambalaj ve Nalburiye de
    dışındadır, ikisi de BÜTÇEYE göre sınıflanır (bkz. classifyByBudget). */
 function classifyLead(state) {
+  if (String(state.group || "") === "vantilator") return classifyByBudget(state);
   if (String(state.group || "") === "cin") return classifyCin(state);
   if (String(state.group || "") === "ambalaj") return classifyAmbalaj(state);
   if (String(state.group || "") === "nalburiye") return classifyNalburiye(state);
