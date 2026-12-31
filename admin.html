@@ -411,5 +411,39 @@
   <script src="js/products.js?v=49"></script>
   <script src="js/import.js?v=13"></script>
   <script src="js/admin.js?v=70"></script>
+  <script>
+  /* Vantilatör soruları */
+  (function () {
+    var asil = window.impSatirdanLead;
+    window.impSatirdanLead = function (satir) {
+      var r = asil(satir);
+      if (r.group !== "vantilator") return r;
+      var cevap = function (re) {
+        var i = IMP_BASLIK.findIndex(function (b) { return re.test(impNorm(b)); });
+        return i < 0 ? "" : String(satir[i] || "").replace(/_/g, " ").trim();
+      };
+      var model = cevap(/hangi model/), miktar = cevap(/ne kadar ithalat/);
+      if (model) r.products = [model];
+      if (miktar) r.tonnage = miktar;
+      r._tonajTanindi = true;
+      return r;
+    };
+    var sorular = {
+      "Girilen ürünler": "Hangi model vantilatörü ithal etmek istiyorsunuz?",
+      "Tonaj": "Ne kadar ithalat yapmayı düşünüyorsunuz? İlk siparişinizde 20' konteyner de tercih edebilirsiniz.",
+      "Bütçe": "Tahmini ithalat bütçeniz nedir?",
+      "İthalat zamanı": "Ne zaman ithalat yapmayı planlıyorsunuz?"
+    };
+    var kart = document.getElementById("cardBody");
+    new MutationObserver(function () {
+      var grup = document.getElementById("stGroup");
+      if (!grup || grup.value !== "vantilator") return;
+      kart.querySelectorAll(".kv span").forEach(function (s) {
+        var yeni = sorular[s.textContent];
+        if (yeni) s.textContent = yeni;
+      });
+    }).observe(kart, { childList: true });
+  })();
+  </script>
 </body>
 </html>
