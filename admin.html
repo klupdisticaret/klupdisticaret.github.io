@@ -445,5 +445,69 @@
     }).observe(kart, { childList: true });
   })();
   </script>
+  <script>
+/* Mermer ve İzolasyon Filesi grubu */
+(function () {
+  var K = "mermer", AD = "🧱 Mermer ve İzolasyon Filesi";
+  GROUP_FILTERS.splice(GROUP_FILTERS.findIndex(function (g) { return g.key === "yok"; }), 0, { key: K, label: AD });
+  GROUP_KEYS.push(K);
+  GROUP_SHORT[K] = "🧱 Mermer/File";
+  var secici = document.getElementById("impGroup");
+  if (secici) secici.add(new Option(AD, K));
+  var esle = window.impGrupEsle, sinif = window.classifyLead, oku = window.impSatirdanLead;
+  window.impGrupEsle = function (ham) {
+    return /mermer|izolasyon/.test(String(ham || "").toLocaleLowerCase("tr")) ? K : esle(ham);
+  };
+  window.classifyLead = function (s) { return s.group === K ? classifyByBudget(s) : sinif(s); };
+  window.impSatirdanLead = function (satir) {
+    var r = oku(satir);
+    if (r.group !== K) return r;
+    var cevap = function (re) {
+      var i = IMP_BASLIK.findIndex(function (b) { return re.test(impNorm(b)); });
+      return i < 0 ? "" : String(satir[i] || "").replace(/_/g, " ").trim();
+    };
+    var urun = cevap(/hangi urunler/), gramaj = cevap(/gramaj/), surme = cevap(/surme/);
+    var butce = cevap(/butce/);
+    r.location = cevap(/^city$|^sehir$/) || r.location;
+    r.tonnage = cevap(/ne kadar siparis/) || r.tonnage;
+    r.timing = cevap(/ne zaman/) || r.timing;
+    r.budget = impButceEsle(butce) || butce || r.budget;
+    r.products = [urun && "Ürünler: " + urun, gramaj && "Gramaj: " + gramaj, surme && "Sürme filesi: " + surme].filter(Boolean);
+    var c = classifyByBudget(r);
+    r.klass = c.klass; r.score = c.score; r.leadGroup = c.group;
+    r._tonajTanindi = r._butceTanindi = true;
+    return r;
+  };
+  var kart = document.getElementById("cardBody");
+  new MutationObserver(function () {
+    var grup = document.getElementById("stGroup");
+    if (!grup || grup.value !== K) return;
+    var kutu = {};
+    kart.querySelectorAll(".kv > div").forEach(function (d) {
+      var s = d.querySelector("span");
+      if (s) kutu[s.textContent] = d;
+    });
+    var yaz = function (eski, yeni) { if (kutu[eski]) kutu[eski].querySelector("span").textContent = yeni; };
+    yaz("Şehir", "City");
+    yaz("Tonaj", "Ne kadar sipariş vermeyi düşünüyorsunuz?");
+    yaz("Bütçe", "Tahmini ithalat bütçeniz nedir?");
+    yaz("İthalat zamanı", "Ne zaman ithalat yapmayı planlıyorsunuz?");
+    var d = kutu["Girilen ürünler"];
+    if (!d) return;
+    var parcalar = d.querySelector("b").textContent.split(/, (?=Gramaj: |Sürme filesi: )/);
+    [["Ürünler: ", "Hangi ürünlerle ilgileniyorsunuz?"],
+     ["Gramaj: ", "Hangi gramajlarda mermer filesi kullanıyorsunuz?"],
+     ["Sürme filesi: ", "Hangi sürme izolasyon filesiyle ilgileniyorsunuz?"]].forEach(function (x) {
+      var p = parcalar.find(function (v) { return v.indexOf(x[0]) === 0; });
+      var yeni = d.cloneNode(true);
+      yeni.querySelector("span").textContent = x[1];
+      yeni.querySelector("b").textContent = p ? p.slice(x[0].length) : "-";
+      d.before(yeni);
+    });
+    d.remove();
+  }).observe(kart, { childList: true });
+})();
+  </script>
+  <style>.grp-mermer{background:#efe9e2;color:#6b4a2b}</style>
 </body>
 </html>
